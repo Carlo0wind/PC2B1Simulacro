@@ -1,0 +1,53 @@
+<div class="container mat-elevation-z8">
+  <h2 class="title">Vehículos Registrados</h2>
+
+  <table mat-table [dataSource]="dataSource" [multiTemplateDataRows]="true" class="table">
+
+    <ng-container matColumnDef="vehiculoId">
+      <th mat-header-cell *matHeaderCellDef> ID </th>
+      <td mat-cell *matCellDef="let v"> {{ v.vehiculoId }} </td>
+    </ng-container>
+    <ng-container matColumnDef="marca">
+      <th mat-header-cell *matHeaderCellDef> Marca </th>
+      <td mat-cell *matCellDef="let v"> {{ v.marca }} </td>
+    </ng-container>
+    <ng-container matColumnDef="modelo">
+      <th mat-header-cell *matHeaderCellDef> Modelo </th>
+      <td mat-cell *matCellDef="let v"> {{ v.modelo }} </td>
+    </ng-container>
+    <ng-container matColumnDef="kilometraje">
+      <th mat-header-cell *matHeaderCellDef> Kilometraje </th>
+      <td mat-cell *matCellDef="let v"> {{ v.kilometraje | number:'1.0-0' }} </td>
+    </ng-container>
+    <ng-container matColumnDef="descripcion_servicio">
+      <th mat-header-cell *matHeaderCellDef> Descripción de servicio </th>
+      <td mat-cell *matCellDef="let v"> {{ v.descripcion_servicio }} </td>
+    </ng-container>
+    <ng-container matColumnDef="fecha_ingreso">
+      <th mat-header-cell *matHeaderCellDef> Fecha de Ingreso </th>
+      <td mat-cell *matCellDef="let v"> {{ v.fecha_ingreso | date:'shortDate' }} </td>
+    </ng-container>
+    <ng-container matColumnDef="fecha_salida">
+      <th mat-header-cell *matHeaderCellDef> Fecha de Salida </th>
+      <td mat-cell *matCellDef="let v"> {{ v.fecha_salida | date:'shortDate' }} </td>
+    </ng-container>
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef> Acciones </th>
+      <td mat-cell *matCellDef="let v">
+        <button mat-icon-button color="warn" (click)="eliminar(v.vehiculoId!)" matTooltip="Eliminar">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+
+  <mat-paginator
+    [pageSizeOptions]="[5, 10, 15]"
+    [pageSize]="10"
+    showFirstLastButtons
+    aria-label="Paginación de vehículos">
+  </mat-paginator>
+</div>

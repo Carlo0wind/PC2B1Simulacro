@@ -1,0 +1,76 @@
+<mat-card class="example-card">
+  <mat-card-title>Registrar Vehículo</mat-card-title>
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+      <mat-form-field appearance="fill">
+        <mat-label>Marca</mat-label>
+        <mat-select formControlName="marca" required>
+          @for (marca of marcas; track marca) {
+            <mat-option [value]="marca">{{ marca }}</mat-option>
+          }
+        </mat-select>
+        @if (form.get('marca')?.touched && form.get('marca')?.hasError('required')) {
+          <mat-error>La marca es obligatoria</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Modelo (AAA-999)</mat-label>
+        <input matInput formControlName="modelo" placeholder="ABC-123" required>
+        @if (form.get('modelo')?.touched && form.get('modelo')?.hasError('required')) {
+          <mat-error>El modelo es obligatorio</mat-error>
+        }
+        @else if (form.get('modelo')?.hasError('pattern')) {
+          <mat-error>Formato: AAA-999</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Kilometraje</mat-label>
+        <input matInput type="number" formControlName="kilometraje" required>
+        @if (form.get('kilometraje')?.touched && form.get('kilometraje')?.hasError('required')) {
+          <mat-error>El kilometraje es obligatorio</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Descripción del Servicio</mat-label>
+        <textarea matInput formControlName="descripcion_servicio" rows="3" required></textarea>
+        @if (form.get('descripcion_servicio')?.touched && form.get('descripcion_servicio')?.hasError('required')) {
+          <mat-error>La descripción es obligatoria</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Fecha de Ingreso</mat-label>
+        <input matInput [matDatepicker]="ingreso" formControlName="fecha_ingreso" placeholder="dd/mm/aaaa" required>
+        <mat-hint>DD/MM/AAAA</mat-hint>
+        <mat-datepicker-toggle matSuffix [for]="ingreso"></mat-datepicker-toggle>
+        <mat-datepicker #ingreso></mat-datepicker>
+        @if (form.get('fecha_ingreso')?.touched && form.get('fecha_ingreso')?.hasError('required')) {
+          <mat-error>Fecha obligatoria</mat-error>
+        }
+        @else if (form.get('fecha_ingreso')?.hasError('fechaFutura')) {
+          <mat-error>No puede ser futura</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Fecha de Salida</mat-label>
+        <input matInput [matDatepicker]="salida" formControlName="fecha_salida" placeholder="dd/mm/aaaa" required>
+        <mat-hint>DD/MM/AAAA</mat-hint>
+        <mat-datepicker-toggle matSuffix [for]="salida"></mat-datepicker-toggle>
+        <mat-datepicker #salida></mat-datepicker>
+        @if (form.get('fecha_salida')?.touched && form.get('fecha_salida')?.hasError('required')) {
+          <mat-error>Fecha obligatoria</mat-error>
+        }
+        @else if (form.get('fecha_salida')?.hasError('fechaInvalida')) {
+          <mat-error>Debe ser posterior al ingreso</mat-error>
+        }
+      </mat-form-field>
+      <div class="actions">
+        <button type="submit" mat-raised-button color="primary" [disabled]="form.invalid">
+          Registrar
+        </button>
+        <button type="button" mat-stroked-button [routerLink]="'registrar'">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,38 @@
+.toolbar{
+  background-color: red;
+}
+
+.toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0 16px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+}
+
+.toolbar-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  color: white;
+  font-weight: 500;
+  text-transform: uppercase;
+  background-color: lightpink;
+}
+
+mat-icon {
+  margin-right: 4px;
+}
+
+.active-link{
+  background-color: rgb(242, 124, 198);
+}

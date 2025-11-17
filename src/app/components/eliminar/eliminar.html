@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Confirmar Eliminación</h2>
+<mat-dialog-content>
+  @if (true) {
+    <p>¿Estás seguro de eliminar este vehículo?</p>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button color="warn" (click)="confirmar()">Eliminar</button>
+  <button mat-button (click)="cancelar()">Cancelar</button>
+</mat-dialog-actions>
